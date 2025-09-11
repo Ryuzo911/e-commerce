@@ -4,7 +4,7 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { BookOpen, Database, Grid2X2, Grid2X2Check, KanbanSquareDashed, KeySquare, LayoutGrid, ShoppingCart, Users } from 'lucide-react';
+import { BookOpen, Database, Grid2X2, Grid2X2Check, KanbanSquareDashed, KeySquare, LayoutGrid, Newspaper, PackageSearch, ShoppingCart, Truck, Users } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
@@ -21,17 +21,17 @@ const mainNavItems: NavItem[] = [
   {
     title: 'Categories',
     href: route('category.index'),
-    icon: Grid2X2,
+    icon: Newspaper,
   },
   {
     title: 'Couriers',
     href: route('courier.index'),
-    icon: Grid2X2Check,
+    icon: Truck,
   },
   {
     title: 'Products',
     href: route('product.index'),
-    icon: KanbanSquareDashed,
+    icon: PackageSearch,
   },
   {
     title: 'Carts',
