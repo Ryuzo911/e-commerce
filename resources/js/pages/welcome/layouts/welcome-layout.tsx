@@ -16,7 +16,6 @@ const WelcomeLayout: FC<Props> = ({ children }) => {
         <div className="mx-auto grid w-full max-w-5xl space-y-12 px-4">
           <WelcomeNavbar />
           {children}
-          <WelcomeFooter />
         </div>
       </SidebarInset>
     </SidebarProvider>

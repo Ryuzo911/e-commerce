@@ -12,7 +12,7 @@ class CategoryFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->sentence(4),
+            'name' => fake()->sentence(1),
         ];
     }
 }

@@ -1,17 +1,42 @@
+import { useMemo } from 'react';
 import SectionContainer from '../layouts/section-container';
 
 const HeroSection = () => {
+ const seed = useMemo(() => {
+    try {
+      const w = (window as any);
+      const userEmail = w?.Laravel?.user?.email ?? w?.APP_USER_EMAIL; // contoh jika disediakan
+      return encodeURIComponent(userEmail || localStorage.getItem('avatarSeed') || window.location.hostname || 'visitor');
+    } catch {
+      return 'visitor';
+    }
+  }, []);
+
+  const src = `https://robohash.org/${seed}.png?size=320x320&set=set2`;
+
   return (
     <SectionContainer>
-      <div className="mx-auto w-full space-y-1 py-5 text-center md:px-20">
-        <h2 className="py-4 text-4xl font-bold text-foreground">Selamat datang di</h2>
-        <div className="flex flex-col py-4">
-          <h1 className="text-5xl font-bold text-foreground uppercase">Toko Resmi Kami Kevin Computers Shop </h1>
-        </div>
-        <p className="px-4 py-5 text-center text-lg text-foreground">
-          Situs ini dipersiapkan sebagai pusat informasi dan pembelanjaan perangkat lunak untuk kebutuhan Anda. Anda dapat memilih dan membeli
-          perangkat lunak terbaik yang sesuai dengan kebutuhan Anda.
-        </p>
+      <div className="mx-auto w-full py-8">
+        <div
+  className="relative mx-auto h-64 w-full overflow-hidden rounded-lg hero-gradient shadow-sm"
+  style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+  aria-hidden={false}
+>
+  <img
+    src={src}
+    alt="Avatar"
+    style={{
+      width: 160,
+      height: 160,
+      borderRadius: '50%',
+      objectFit: 'cover',
+      boxShadow: '0 12px 40px rgba(2,6,23,0.25)',
+    }}
+    onError={(e) => {
+      (e.currentTarget as HTMLImageElement).src = 'https://via.placeholder.com/160?text=Avatar';
+    }}
+  />
+</div>
       </div>
     </SectionContainer>
   );

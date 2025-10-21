@@ -18,6 +18,7 @@ class UserSeeder extends Seeder
             'name' => 'Super administrator',
             'email' => 'admin@gmail.com',
             'password' => 'password',
+            'address' => 'Jl. Merdeka No. 1, Jakarta',
         ]);
         $superadmin->assignRole('superadmin');
 

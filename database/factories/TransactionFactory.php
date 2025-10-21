@@ -17,7 +17,7 @@ class TransactionFactory extends Factory
             'user_id' => User::pluck('id')->random(),
             'courier_id' => Courier::pluck('id')->random(),
             'items' => null,
-            'description' => fake()->sentence(),
+            'description' => fake()->sentence(2),
             'status' => fake()->randomElement(Transaction::$statusLists),
             'total_price' => fake()->randomNumber(),
             'paid' => fake()->boolean(),

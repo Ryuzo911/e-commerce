@@ -1,5 +1,5 @@
-/* @import url('https://fonts.googleapis.com/css2?family=Geologica:wght@100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap'); */
-@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'); */
+@import url('https://rsms.me/inter/inter.css');
 @import 'tailwindcss';
 
 @plugin 'tailwindcss-animate';
@@ -11,151 +11,183 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ============================================
+ SUPABASE THEME - LIGHT MODE (DEFAULT)
+============================================
+*/
 :root {
-  --background: oklch(0.92 0.04 300); /* lavender light background */
-  --foreground: oklch(0.25 0.10 320); /* dark violet text */
+  /* Palette Warna Utama (Light Mode) */
+  --background: #ffffff;             /* Latar belakang utama halaman */
+  --foreground: #111827;             /* Warna teks utama */
+  --card: #ffffff;                   /* Latar belakang kartu/komponen */
+  --card-foreground: #111827;        /* Teks di dalam kartu */
+  
+  --muted: #f9fafb;                  /* Latar belakang yang sangat lembut */
+  --muted-foreground: #6b7280;       /* Warna teks sekunder/abu-abu */
 
-  --card: oklch(1 0 0); /* putih bersih */
-  --card-foreground: oklch(0.25 0.10 320);
-
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.25 0.10 320);
-
-  --primary: oklch(0.70 0.10 300); /* ungu medium – tombol utama */
-  --primary-foreground: oklch(0.98 0.02 350); /* teks putih lembut */
-
-  --secondary: oklch(0.80 0.06 310); /* lavender muda */
-  --secondary-foreground: oklch(0.25 0.10 320);
-
-  --muted: oklch(0.88 0.04 310); /* abu lavender lembut */
-  --muted-foreground: oklch(0.45 0.06 310);
-
-  --accent: oklch(0.76 0.08 300); /* aksen ungu cerah */
-  --accent-foreground: oklch(0.25 0.10 320);
-
-  --destructive: oklch(0.55 0.18 20); /* merah tetap sama */
-  --destructive-foreground: oklch(1 0 0);
-
-  --border: oklch(0.85 0.03 300);
-  --input: oklch(0.85 0.03 300);
-  --ring: oklch(0.70 0.10 300);
-
-  /* Sidebar tones */
-  --sidebar: oklch(0.92 0.04 300);
-  --sidebar-foreground: oklch(0.25 0.10 320);
-  --sidebar-primary: oklch(0.70 0.10 300);
-  --sidebar-primary-foreground: oklch(0.98 0.02 350);
-  --sidebar-accent: oklch(0.80 0.06 310);
-  --sidebar-accent-foreground: oklch(0.25 0.10 320);
-  --sidebar-border: oklch(0.85 0.03 300);
-  --sidebar-ring: oklch(0.70 0.10 300);
+  /* Warna Aksen */
+  --primary: #3ecf8e;                /* Hijau khas Supabase */
+  --primary-foreground: #ffffff;    /* Teks di atas warna primer (putih) */
+  --secondary: #3b82f6;              /* Biru untuk aksen sekunder */
+  --secondary-foreground: #ffffff;  /* Teks di atas warna sekunder */
+  
+  /* Warna Status */
+  --destructive: #ef4444;            /* Merah untuk error/bahaya */
+  --destructive-foreground: #ffffff;
+  --success: #22c55e;                /* Hijau untuk notifikasi sukses */
+  --success-foreground: #ffffff;
+  
+  /* Elemen UI Lainnya */
+  --border: #e5e7eb;                 /* Warna border/garis pemisah */
+  --input: #e5e7eb;                  /* Border untuk input field */
+  --ring: #3ecf8e;                   /* Warna ring saat fokus (hijau) */
+  
+  /* Properti Lainnya */
+  --radius: 0.5rem;                  /* Radius sudut (8px) */
 }
 
-
-
+/* ============================================
+ SUPABASE THEME - DARK MODE
+============================================
+*/
 .dark {
-  --background: oklch(0.25 0.10 320);
-  --foreground: oklch(0.93 0.02 350);
-  --card: oklch(0.33 0.08 320);
-  --card-foreground: oklch(0.93 0.02 350);
-  --popover: oklch(0.33 0.08 320);
-  --popover-foreground: oklch(0.93 0.02 350);
+  /* Palette Warna Utama (Dark Mode) */
+  --background: #1c1c1c;             /* Latar belakang utama (abu-abu gelap) */
+  --foreground: #f9fafb;             /* Warna teks utama (putih lembut) */
+  --card: #282828;                   /* Latar belakang kartu (sedikit lebih terang) */
+  --card-foreground: #f9fafb;        /* Teks di dalam kartu */
+  
+  --muted: #282828;
+  --muted-foreground: #9ca3af;       /* Warna teks sekunder (abu-abu lebih terang) */
 
-  --primary: oklch(0.72 0.08 320);
-  --primary-foreground: oklch(0.25 0.10 320);
-
-  --secondary: oklch(0.60 0.08 300);
-  --secondary-foreground: oklch(0.93 0.02 350);
-
-  --muted: oklch(0.45 0.06 310);
-  --muted-foreground: oklch(0.86 0.05 350);
-
-  --accent: oklch(0.72 0.08 320);
-  --accent-foreground: oklch(0.25 0.10 320);
-
-  --destructive: oklch(0.50 0.15 20);
-  --destructive-foreground: oklch(0.93 0.02 350);
-
-  --border: oklch(0.40 0.07 320);
-  --input: oklch(0.40 0.07 320);
-  --ring: oklch(0.72 0.08 320);
-
-  --sidebar: oklch(0.25 0.10 320);
-  --sidebar-foreground: oklch(0.93 0.02 350);
-  --sidebar-primary: oklch(0.72 0.08 320);
-  --sidebar-primary-foreground: oklch(0.25 0.10 320);
-  --sidebar-accent: oklch(0.60 0.08 300);
-  --sidebar-accent-foreground: oklch(0.93 0.02 350);
-  --sidebar-border: oklch(0.40 0.07 320);
-  --sidebar-ring: oklch(0.72 0.08 320);
+  /* Warna Aksen (tetap cerah untuk kontras) */
+  --primary: #3ecf8e;
+  --primary-foreground: #111827;    /* Teks di atas warna primer (gelap agar kontras) */
+  --secondary: #3b82f6;
+  --secondary-foreground: #ffffff;
+  
+  /* Warna Status */
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --success: #22c55e;
+  --success-foreground: #ffffff;
+  
+  /* Elemen UI Lainnya */
+  --border: #374151;                 /* Warna border (abu-abu gelap) */
+  --input: #374151;                  /* Border untuk input field */
+  --ring: #3ecf8e;
 }
 
+/* ============================================
+ GAYA DASAR & KOMPONEN
+============================================
+*/
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
-  /* --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --font-serif: var(--font-serif); */
-
-  --font-sans: 'Poppins', sans-serif;
-  --font-mono: JetBrains Mono;
-  --font-serif: Merriweather;
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-
-  --shadow-2xs: var(--shadow-2xs);
-  --shadow-xs: var(--shadow-xs);
-  --shadow-sm: var(--shadow-sm);
-  --shadow: var(--shadow);
-  --shadow-md: var(--shadow-md);
-  --shadow-lg: var(--shadow-lg);
-  --shadow-xl: var(--shadow-xl);
-  --shadow-2xl: var(--shadow-2xl);
+/* Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-@layer base {
-  * {
-    @apply scrollbar-hide border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-    letter-spacing: var(--tracking-normal);
-    font-size: var(--font-size);
-    font-family: var(--font-sans);
-  }
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Containers & Cards */
+.container {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.5rem;
+}
+
+.card {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+}
+
+.dark .card {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Typography */
+.h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.lead {
+  color: var(--muted-foreground);
+  font-size: 1.125rem;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
+a:hover {
+  text-decoration: underline;
+  opacity: 0.9;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem; /* 10px 16px */
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease-in-out;
+  user-select: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background-color: var(--background);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--muted);
+  border-color: #d1d5db; /* Slightly darker border on hover */
+}
+
+.dark .btn-secondary:hover {
+  background-color: #374151; /* Darker grey for dark mode hover */
+  border-color: #4b5563;
 }

@@ -1,17 +1,15 @@
-import { SharedData } from '@/types';
-import { usePage } from '@inertiajs/react';
-import AppLogoIcon from './app-logo-icon';
+import React from 'react';
 
-export default function AppLogo() {
-  const { name } = usePage<SharedData>().props;
+export default function AppLogo({ size = 36 }: { size?: number }) {
   return (
-    <>
-      <div className="flex aspect-square size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
-        <AppLogoIcon className="size-8 fill-current text-white dark:text-black" />
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
+        <rect width="24" height="24" rx="6" fill="#22c55e" />
+        <path d="M6 12h12" stroke="#071026" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <div style={{ lineHeight: 1 }}>
+        <div style={{ fontWeight: 800, color: 'var(--text)', fontSize: 16 }}>Shopipud</div>
       </div>
-      <div className="ml-1 grid flex-1 text-left text-sm">
-        <span className="mb-0.5 truncate leading-tight font-semibold">{name}</span>
-      </div>
-    </>
+    </div>
   );
 }

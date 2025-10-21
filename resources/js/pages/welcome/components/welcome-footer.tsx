@@ -7,7 +7,7 @@ const WelcomeFooter = () => {
   return (
     <div className="grid py-12">
       <div>
-        <p className="text-muted-foreground">{quote.message}</p>
+        <p className="text-muted-foreground"></p>
         <p>{quote.author}</p>
       </div>
     </div>

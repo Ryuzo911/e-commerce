@@ -13,8 +13,8 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->sentence(),
-            'description' => fake()->paragraph(),
+            'name' => fake()->word(),
+            'description' => fake()->sentence(3),
             'category_id' => Category::pluck('id')->random(),
             'price' => fake()->randomNumber(),
             'stock' => fake()->randomNumber(),
